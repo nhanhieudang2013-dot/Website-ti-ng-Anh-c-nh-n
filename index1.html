@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Challenge - Đỗ Ngọc Nhân Hiếu</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+        body {background: linear-gradient(135deg, #1a2a6c 0%, #2a4cad 50%, #b21f1f 100%); min-height: 100vh; color: #fff;}
+        .container {max-width: 1200px; margin: 0 auto; padding: 20px;}
+        header {background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 20px 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.2); display: flex; justify-content: space-between; align-items: center;}
+        .level-badge {background: linear-gradient(135deg, #ffd700, #ffed4e); color: #1a2a6c; padding: 10px 20px; border-radius: 30px; font-weight: bold; font-size: 18px; box-shadow: 0 4px 15px rgba(255,215,0,0.4);}
+        .author {font-size: 16px; opacity: 0.9;}
+        nav {display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap;}
+        .nav-btn {padding: 12px 24px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-size: 15px;}
+        .nav-btn:hover, .nav-btn.active {background: #fff; color: #1a2a6c; font-weight: 600;}
+        .tab-content {display: none; animation: fadeIn 0.5s ease;}
+        .tab-content.active {display: block;}
+        @keyframes fadeIn {from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: translateY(0);}}
+        .card {background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 16px; padding: 30px; border: 1px solid rgba(255,255,255,0.2); margin-bottom: 20px;}
+        h2 {font-size: 26px; margin-bottom: 20px; color: #ffd700;}
+        h3 {font-size: 20px; margin: 20px 0 12px; color: #ffed4e;}
+        .question-block {background: rgba(0,0,0,0.2); padding: 20px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid #ffd700;}
+        .question-text {font-size: 17px; margin-bottom: 12px; font-weight: 500;}
+        .options label {display: block; padding: 10px 15px; margin: 6px 0; background: rgba(255,255,255,0.05); border-radius: 6px; cursor: pointer; transition: background 0.25s;}
+        .options label:hover {background: rgba(255,255,255,0.15);}
+        .explanation {margin-top: 10px; padding: 12px; background: rgba(0,0,0,0.25); border-radius: 6px; font-size: 14px; display: none;}
+        .explanation.show {display: block;}
+        .correct {background: rgba(76, 175, 80, 0.3) !important;}
+        .incorrect {background: rgba(244, 67, 54, 0.3) !important;}
+        .btn {padding: 14px 32px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: transform 0.2s;}
+        .btn:hover {transform: translateY(-2px);}
+        .btn-primary {background: linear-gradient(135deg, #ffd700, #ffb300); color: #1a2a6c; box-shadow: 0 4px 15px rgba(255,215,0,0.35);}
+        .btn-secondary {background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3);}
+        .score-display {font-size: 24px; margin: 20px 0;}
+        table {width: 100%; border-collapse: collapse; margin: 15px 0; background: rgba(0,0,0,0.15); border-radius: 8px; overflow: hidden;}
+        th, td {padding: 12px 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1);}
+        th {background: rgba(255,215,0,0.2); font-weight: 600; color: #ffd700;}
+        .vocab-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 15px;}
+        .vocab-card {background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; border-left: 3px solid #4ecdc4;}
+        .vocab-en {font-weight: 600; font-size: 16px;}
+        .vocab-vn {font-size: 14px; opacity: 0.8; margin-top: 4px;}
+        .progress-bar {height: 10px; background: rgba(255,255,255,0.15); border-radius: 5px; margin-top: 10px; overflow: hidden;}
+        .progress-fill {height: 100%; background: linear-gradient(90deg, #4ecdc4, #44a08d); width: 0%; transition: width 0.5s ease;}
+        .unit-selector {margin: 15px 0;}
+        select {padding: 10px 15px; border-radius: 6px; border: none; background: rgba(255,255,255,0.15); color: #fff; font-size: 15px;}
+        .hidden {display: none !important;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>🎓 English Challenge</h1>
+                <p class="author">Người thực hiện: <strong>Đỗ Ngọc Nhân Hiếu</strong></p>
+            </div>
+            <div class="level-badge">Cấp độ: <span id="currentLevel">1</span></div>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="openTab('quiz')">📝 Luyện Quiz</button>
+            <button class="nav-btn" onclick="openTab('grammar8')">📚 Ngữ pháp Lớp 8</button>
+            <button class="nav-btn" onclick="openTab('tenses')">⏰ 12 Thì Tiếng Anh</button>
+            <button class="nav-btn" onclick="openTab('vocab')">📔 Từ vựng</button>
+            <button class="nav-btn" onclick="openTab('irregular')">🔄 Động từ bất quy tắc</button>
+        </nav>
+
+        <!-- QUIZ TAB -->
+        <div id="quiz" class="tab-content active">
+            <div class="card">
+                <h2>Bài kiểm tra cấp độ <span id="quizLevel">1</span></h2>
+                <p id="quizDesc">10 câu hỏi — Đạt 10/10 để lên cấp độ tiếp theo!</p>
+                <div id="questionArea"></div>
+                <div style="margin-top: 25px;">
+                    <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">✅ Nộp bài & Kiểm tra</button>
+                    <button class="btn btn-secondary" id="newQuizBtn" onclick="startNewQuiz()" style="display:none;">🔄 Làm bộ câu hỏi mới</button>
+                </div>
+                <div id="resultArea" class="hidden">
+                    <div class="score-display">Điểm của bạn: <span id="finalScore">0</span>/10</div>
+                    <div id="feedbackMsg" style="font-size: 18px; margin-bottom: 15px;"></div>
+                    <div class="progress-bar"><div class="progress-fill" id="scoreBar"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRAMMAR 8 TAB -->
+        <div id="grammar8" class="tab-content">
+            <div class="card">
+                <h2>📚 Ngữ pháp Lớp 8</h2>
+                <h3>1. Thì hiện tại đơn</h3>
+                <p><strong>Công thức:</strong> S + V(s/es) + O</p>
+                <p><strong>Dấu hiệu:</strong> always, usually, often, every day/week/month...</p>
+                <p><strong>Cách dùng:</strong> Diễn tả thói quen, sự thật hiển nhiên.</p>
+
+                <h3>2. Thì hiện tại tiếp diễn</h3>
+                <p><strong>Công thức:</strong> S + am/is/are + V-ing</p>
+                <p><strong>Dấu hiệu:</strong> now, at the moment, right now...</p>
+                <p><strong>Cách dùng:</strong> Hành động đang xảy ra tại thời điểm nói.</p>
+
+                <h3>3. Thì quá khứ đơn</h3>
+                <p><strong>Công thức:</strong> S + V2/ed + O</p>
+                <p><strong>Dấu hiệu:</strong> yesterday, last week, ago, in 2010...</p>
+                <p><strong>Cách dùng:</strong> Hành động xảy ra và kết thúc trong quá khứ.</p>
+
+                <h3>4. Thì tương lai đơn</h3>
+                <p><strong>Công thức:</strong> S + will/shall + V-infinitive</p>
+                <p><strong>Dấu hiệu:</strong> tomorrow, next week, in the future...</p>
+                <p><strong>Cách dùng:</strong> Hành động sẽ xảy ra trong tương lai.</p>
+
+                <h3>5. Câu so sánh hơn</h3>
+                <p><strong>Công thức:</strong> S + tobe/V + tính từ ngắn + er + than + danh từ/đại từ</p>
+                <p>Ví dụ: She is taller than me.</p>
+
+                <h3>6. Câu so sánh nhất</h3>
+                <p><strong>Công thức:</strong> S + tobe/V + the + tính từ ngắn + est</p>
+                <p>Ví dụ: He is the tallest in my class.</p>
+
+                <h3>7. Câu bị động</h3>
+                <p><strong>Công thức:</strong> S + be + V3/ed + (by + O)</p>
+                <p>Ví dụ: The letter was written by her.</p>
+
+                <h3>8. Câu mệnh lệnh</h3>
+                <p><strong>Công thức:</strong> V-infinitive + ... / Don't + V-infinitive + ...</p>
+                <p>Ví dụ: Open the door. / Don't go out.</p>
+
+                <h3>9. Dùng "should" để đưa ra lời khuyên</h3>
+                <p><strong>Công thức:</strong> S + should + V-infinitive</p>
+                <p>Ví dụ: You should study harder.</p>
+
+                <h3>10. Câu hỏi với "How much" và "How many"</h3>
+                <p>• How many + danh từ đếm được số nhiều...?</p>
+                <p>• How much + danh từ không đếm được...?</p>
+            </div>
+        </div>
+
+        <!-- 12 TENSES TAB -->
+        <div id="tenses" class="tab-content">
+            <div class="card">
+                <h2>⏰ 12 Thì Tiếng Anh - Bảng Tổng Hợp</h2>
+                <table>
+                    <thead>
+                        <tr><th>STT</th><th>Thì</th><th>Công thức chính</th><th>Dấu hiệu nhận biết</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td><strong>Hiện tại đơn</strong></td><td>S + V(s/es) / S + am/is/are</td><td>always, usually, often, every day...</td></tr>
+                        <tr><td>2</td><td><strong>Hiện tại tiếp diễn</strong></td><td>S + am/is/are + V-ing</td><td>now, at the moment, right now</td></tr>
+                        <tr><td>3</td><td><strong>Hiện tại hoàn thành</strong></td><td>S + have/has + V3/ed</td><td>already, yet, just, ever, never, since, for</td></tr>
+                        <tr><td>4</td><td><strong>Hiện tại hoàn thành tiếp diễn</strong></td><td>S + have/has + been + V-ing</td><td>since, for, all day, all week</td></tr>
+                        <tr><td>5</td><td><strong>Quá khứ đơn</strong></td><td>S + V2/ed / S + was/were</td><td>yesterday, last week, ...ago, in 2010</td></tr>
+                        <tr><td>6</td><td><strong>Quá khứ tiếp diễn</strong></td><td>S + was/were + V-ing</td><td>at this time yesterday, at 8 PM last night</td></tr>
+                        <tr><td>7</td><td><strong>Quá khứ hoàn thành</strong></td><td>S + had + V3/ed</td><td>before, by the time, already</td></tr>
+                        <tr><td>8</td><td><strong>Quá khứ hoàn thành tiếp diễn</strong></td><td>S + had been + V-ing</td><td>before, for a long time before</td></tr>
+                        <tr><td>9</td><td><strong>Tương lai đơn</strong></td><td>S + will/shall + V-infinitive</td><td>tomorrow, next week, in the future</td></tr>
+                        <tr><td>10</td><td><strong>Tương lai tiếp diễn</strong></td><td>S + will be + V-ing</td><td>at this time tomorrow, at 8 PM tomorrow</td></tr>
+                        <tr><td>11</td><td><strong>Tương lai hoàn thành</strong></td><td>S + will have + V3/ed</td><td>by tomorrow, by next week, by then</td></tr>
+                        <tr><td>12</td><td><strong>Tương lai hoàn thành tiếp diễn</strong></td><td>S + will have been + V-ing</td><td>for a month by next year</td></tr>
+                    </tbody>
+                </table>
+                <h3>📋 Bảng Dấu Hiệu Nhận Biết Tóm Tắt</h3>
+                <table>
+                    <thead>
+                        <tr><th>Nhóm thì</th><th>Thời gian chính</th><th>Trạng từ chỉ thời gian</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Hiện tại</td><td>Hiện tại, thói quen</td><td>always, usually, often, sometimes, every + thời gian</td></tr>
+                        <tr><td>Quá khứ</td><td>Đã kết thúc</td><td>yesterday, last..., ...ago, in + năm</td></tr>
+                        <tr><td>Tương lai</td><td>Sẽ xảy ra</td><td>tomorrow, next..., in + tương lai</td></tr>
+                        <tr><td>Hoàn thành</td><td>Đến hiện tại/điểm khác</td><td>since, for, already, yet, just, ever, never</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- VOCAB TAB -->
+        <div id="vocab" class="tab-content">
+            <div class="card">
+                <h2>📔 Từ vựng theo Unit</h2>
+                <div class="unit-selector">
+                    <label>Chọn Unit: </label>
+                    <select id="unitSelect" onchange="showUnit()">
+                        <option value="unit1">Unit 1: My Friends</option>
+                        <option value="unit2">Unit 2: My School</option>
+                        <option value="unit3">Unit 3: At Home</option>
+                    </select>
+                </div>
+                <div id="vocabDisplay"></div>
+            </div>
+        </div>
+
+        <!-- IRREGULAR VERBS TAB -->
+        <div id="irregular" class="tab-content">
+            <div class="card">
+                <h2>🔄 Động từ bất quy tắc (V1 - V2 - V3)</h2>
+                <table>
+                    <thead>
+                        <tr><th>V1 (Nguyên mẫu)</th><th>V2 (Quá khứ đơn)</th><th>V3 (Quá khứ phân từ)</th><th>Nghĩa</th></tr>
+                    </thead>
+                    <tbody id="irregularTable">
+                        <tr><td>be</td><td>was/were</td><td>been</td><td>là, ở</td></tr>
+                        <tr><td>become</td><td>became</td><td>become</td><td>trở thành</td></tr>
+                        <tr><td>begin</td><td>began</td><td>begun</td><td>bắt đầu</td></tr>
+                        <tr><td>break</td><td>broke</td><td>broken</td><td>phá vỡ, vỡ</td></tr>
+                        <tr><td>bring</td><td>brought</td><td>brought</td><td>mang đến</td></tr>
+                        <tr><td>buy</td><td>bought</td><td>bought</td><td>mua</td></tr>
+                        <tr><td>choose</td><td>chose</td><td>chosen</td><td>chọn</td></tr>
+                        <tr><td>come</td><td>came</td><td>come</td><td>đến</td></tr>
+                        <tr><td>do</td><td>did</td><td>done</td><td>làm</td></tr>
+                        <tr><td>drink</td><td>drank</td><td>drunk</td><td>uống</td></tr>
+                        <tr><td>eat</td><td>ate</td><td>eaten</td><td>ăn</td></tr>
+                        <tr><td>fall</td><td>fell</td><td>fallen</td><td>rơi</td></tr>
+                        <tr><td>find</td><td>found</td><td>found</td><td>
